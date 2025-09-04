@@ -1,0 +1,8 @@
+//Print bad lines
+ed -Es [LOG_FILE] <<< $'g/REGEX/p\nq'
+//Print log lines excluding bad lines
+ed -Es [LOG_FILE] <<< $'g/REGEX/d\n,p\nq'
+//Delete bad lines
+ed -Es [LOG_FILE] <<< $'g/REGEX/d\nwq'
+//Verify gone
+ed -Es [LOG_FILE] <<< $'g/REGEX/p\nq'
